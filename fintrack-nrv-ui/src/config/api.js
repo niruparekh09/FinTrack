@@ -1,10 +1,10 @@
 import { TOKEN_KEY } from "@/constants/storageKeys";
 import axios from "axios";
-import.meta.env.VITE_API_BASE_URL; // Vite uses this not process.env
+const fintrackBaseUrl = import.meta.env.VITE_API_BASE_URL; // Vite uses this not process.env
 
 const instance = axios.create({
   baseURL: fintrackBaseUrl,
-  timeout: 1000,
+  timeout: 10000,
   headers: { "Content-Type": "application/json" },
 });
 
@@ -32,7 +32,7 @@ instance.interceptors.response.use(
 
   function (error) {
     if (error.response && error.response.status === 401) {
-      localStorage.removeItem("authToken");
+      localStorage.removeItem(TOKEN_KEY);
       window.location.href = "/login";
     }
 
